@@ -23,3 +23,9 @@ app.get("/", async (req, res) => {
     res.status(500).send("Couldn't connect to server");
   }
 });
+
+//routes created
+import users from "./routes/users.js";
+
+//routes used
+app.use("/users", users);

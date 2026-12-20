@@ -25,5 +25,6 @@ export function getDB() {
 export function dbConnect(collectionName) {
   const db = getDB();
   const collection = db.collection(collectionName);
+  console.log(collection);
   return collection;
 }
