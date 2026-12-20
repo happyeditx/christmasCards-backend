@@ -18,6 +18,23 @@ router.get("/", async (req, res) => {
   }
 });
 
+//add a new user
+router.post("/", async (req, res) => {
+  try {
+    let collection = dbConnect("users");
+    await collection.insertOne({
+      name: req.body.name,
+      email: req.body.email,
+      role: req.body.role,
+    });
+    res.status(200).json(req.body.name + " has been added");
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
 //clear all users -> wipe clean
 router.delete("/", async (req, res) => {
   try {
