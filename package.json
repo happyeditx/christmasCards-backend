@@ -1,0 +1,27 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "This is an API for christmas cards in a fun digital way.",
+  "homepage": "https://github.com/happyeditx/christmasCards-backend#readme",
+  "bugs": {
+    "url": "https://github.com/happyeditx/christmasCards-backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/happyeditx/christmasCards-backend.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.1",
+    "nodemon": "^3.1.14"
+  }
+}
