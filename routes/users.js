@@ -23,11 +23,48 @@ router.post("/", async (req, res) => {
   try {
     let collection = dbConnect("users");
     await collection.insertOne({
-      name: req.body.name,
-      email: req.body.email,
+      username: req.body.username,
+      password: req.body.password,
       role: req.body.role,
     });
-    res.status(200).json(req.body.name + " has been added");
+    res.status(200).json(req.body.username + " has been added");
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+//login
+router.post("/login", async (req, res) => {
+  try {
+    let collection = dbConnect("users");
+    const { username, password } = req.body;
+    //CHECK IF EXISTS & RETURn PASSWORD AND USERNAME
+    const user = await collection.findOne(
+      { username: username },
+      { projection: { username: 1, password: 1 } },
+    );
+    console.log(username, password);
+    // NO USER
+    if (!user) {
+      return res.status(401).json({
+        login: false,
+        message:
+          "User not found, please check your username or click on forgot username",
+      });
+    }
+    console.log(user.password);
+    // password match
+    if (user.password == password) {
+      res.send("Login succesful");
+    } else {
+      res.status(401).json({
+        login: false,
+        message: "Invalid password. Please try again",
+        data: { username: username, password: password },
+      });
+    }
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -40,7 +77,6 @@ router.delete("/", async (req, res) => {
   try {
     let collection = await dbConnect("users");
     const result = await collection.deleteMany({});
-    console.log(result);
     res.status(200).json({
       message: "Collection successfully emptied",
       deletedCount: result.deletedCount,
