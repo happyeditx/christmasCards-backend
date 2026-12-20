@@ -18,7 +18,7 @@ app.listen(port, () => {
 //main endpoint
 app.get("/", async (req, res) => {
   try {
-    res.send("Hello! This is where the API will be :)");
+    res.send("Hello! This is where the API will be :)! Try /users");
   } catch (error) {
     res.status(500).send("Couldn't connect to server");
   }
